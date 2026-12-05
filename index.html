@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ray venue partner calculator (concept)</title><meta name="robots" content="noindex">
+<style>
+:root{--g:#6dfb46;--ink:#090909;--mute:#777;--line:#e6e6e6;--soft:#f5f7f4}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff}
+.wrap{max-width:980px;margin:0 auto;padding:40px 22px}
+header{border-bottom:1px solid var(--line)}
+.tag{display:inline-block;background:var(--ink);color:var(--g);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700}
+h1{font-size:clamp(30px,4.4vw,50px);line-height:1.05;letter-spacing:-.03em;margin:.35em 0}
+h1 i{font-style:normal;background:var(--g);padding:0 8px;border-radius:8px}
+h2{font-size:24px;margin-top:2em}
+.calc{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;background:var(--soft);border:1px solid var(--line);border-radius:22px;padding:24px;margin-top:14px}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 4px}label small{font-weight:400;color:var(--mute)}
+input[type=range]{width:100%;accent-color:#2fbf0f}
+.val{float:right;font-weight:700}
+select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);font:inherit;background:#fff}
+.out{background:var(--ink);color:#fff;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.out .n{font-size:40px;font-weight:800;color:var(--g);line-height:1}
+.out small{color:#c9c9c9}
+.btn{display:inline-block;background:var(--g);color:var(--ink);border-radius:999px;padding:12px 20px;font-weight:800;text-align:center}
+.assume{font-size:13px;color:var(--mute);margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}th{background:var(--soft)}
+pre{background:var(--ink);color:#d8ffd0;padding:16px;border-radius:14px;overflow:auto;font-size:12.5px}
+.note{background:var(--soft);border-radius:16px;padding:18px 20px;margin-top:30px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;text-align:center;padding:24px}
+@media(max-width:720px){.calc{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="wrap">
+<span class="tag">CONCEPT · 5 DEC 2026</span>
+<h1>Show venues what a Ray station <i>keeps</i> for them</h1>
+<p>Ray grows by signing cafés, gyms and hotels (400+ so far, 2,000 is the goal). The partner section on stingray.ae lists the benefits but gives a manager nothing to take to their owner. A 20-second calculator does. Here's a working version in your colours.</p>
+</div></header>
+<div class="wrap">
+<h2>Venue calculator (working)</h2>
+<div class="calc">
+<div>
+<label>Venue type</label>
+<select id="type"><option value="cafe">Café / restaurant</option><option value="gym">Gym / fitness club</option><option value="hotel">Hotel lobby</option><option value="mall">Mall / cinema</option><option value="uni">University / waiting area</option></select>
+<label>Guests per day <span class="val" id="gv"></span></label><input id="guests" type="range" min="50" max="3000" step="50" value="400">
+<label>Average visit length <span class="val" id="lv"></span></label><input id="len" type="range" min="20" max="240" step="10" value="75">
+<label>Average spend per guest, AED <span class="val" id="sv"></span></label><input id="spend" type="range" min="10" max="400" step="5" value="60">
+<label>Guests who leave early because their phone died <small>(your estimate)</small> <span class="val" id="dv"></span></label><input id="dead" type="range" min="0" max="3" step="0.1" value="0.8">
+<p class="assume">Every number here is an input the venue sets. Nothing is a Ray figure. Ray would plug in its real revenue share and per-venue rental data.</p>
+</div>
+<div class="out">
+<div><small>Guests kept per month</small><div class="n" id="kept">0</div></div>
+<div><small>Spend kept per month (AED)</small><div class="n" id="aed">0</div></div>
+<div><small>Plus</small><div style="font-weight:700">Free installation · your branding on the station · a share of rental revenue</div></div>
+<span class="btn">Get a free Ray station</span>
+</div>
+</div>
+
+<h2>Two quick search fixes for stingray.ae</h2>
+<table>
+<tr><th>Check</th><th>Today</th><th>Suggested</th></tr>
+<tr><td>Page title</td><td>"ray"</td><td>Ray: Powerbank Sharing in Dubai &amp; Abu Dhabi, Tap to Pay, No App</td></tr>
+<tr><td>Meta description</td><td>none</td><td>Rent a fast-charging powerbank in 15 seconds with Apple Pay, Google Pay or a card. 400+ locations across the UAE. Return anywhere.</td></tr>
+<tr><td>robots.txt / sitemap.xml</td><td>403 to non-browser requests</td><td>Allow crawlers; Tilda can generate both in Site Settings → SEO</td></tr>
+<tr><td>Brand Instagram on the site</td><td>links go to partner venues' posts only</td><td>Link Ray's own account in the footer</td></tr>
+</table>
+<pre>&lt;!-- Tilda: Site Settings → SEO, or page Settings → SEO --&gt;
+&lt;title&gt;Ray: Powerbank Sharing in Dubai &amp;amp; Abu Dhabi, Tap to Pay, No App&lt;/title&gt;
+&lt;meta name="description" content="Rent a fast-charging powerbank in 15 seconds with Apple Pay, Google Pay or a card. 400+ locations across the UAE. Return anywhere."&gt;
+&lt;script type="application/ld+json"&gt;
+{"@context":"https://schema.org","@type":"Organization","name":"Ray","url":"https://stingray.ae",
+ "description":"Tap-to-Pay powerbank sharing network in the UAE.","address":{"@type":"PostalAddress","addressLocality":"Dubai","addressCountry":"AE"}}
+&lt;/script&gt;</pre>
+
+<div class="note"><b>Why me:</b> I build web tools like this (5 years of development, React/Next.js and NestJS), do SEO (2 years) and edit short video (2 years), so the same person can ship the calculator, the partner landing page and the "tap and go" Reels for venues. Remote, can start now.<br><br><b>Dhruv Paleja</b> · <a href="https://dhruvpaleja.vercel.app" style="color:var(--ink)">dhruvpaleja.vercel.app</a></div>
+</div>
+<footer>Unsolicited concept by Dhruv Paleja, not affiliated with Ray (Stingray). Facts from stingray.ae and Ray's public press coverage; calculator inputs are illustrative.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const presets={cafe:[400,75,60],gym:[600,90,0],hotel:[300,120,120],mall:[3000,150,90],uni:[1500,180,15]};
+function calc(){
+  const g=+$('guests').value,l=+$('len').value,s=+$('spend').value,d=+$('dead').value;
+  $('gv').textContent=g;$('lv').textContent=l+' min';$('sv').textContent=s;$('dv').textContent=d.toFixed(1)+'%';
+  const kept=Math.round(g*30*d/100); const aed=Math.round(kept*s*Math.min(1,l/120));
+  $('kept').textContent=kept.toLocaleString();$('aed').textContent=aed.toLocaleString();
+}
+$('type').onchange=()=>{const p=presets[$('type').value];$('guests').value=p[0];$('len').value=p[1];$('spend').value=p[2];calc()};
+['guests','len','spend','dead'].forEach(i=>$(i).oninput=calc);calc();
+</script>
+</body></html>
